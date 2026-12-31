@@ -235,11 +235,11 @@ export const portfolioData: PortfolioData = {
     sectionCode: "SYS-01 // FLAGSHIP ARCHITECTURE",
     title: "Unified In-House Heavy-Machinery ERP Platform",
     subtitle:
-      "Three tightly integrated production modules anchored to one master machine identity — built on Node.js, PostgreSQL 16, and Socket.IO to unify maintenance costing, fuel & client tax billing, and hydraulic hose accounting.",
+      "Three live modules sharing one master machine ID — unifying maintenance, fuel billing, and hydraulic repairs.",
     masterIdentityLabel: "Master Machine Registry",
     masterIdentityCode: "PRIMARY KEY: machine_id",
     masterIdentityDescription:
-      "A single authoritative asset registry linking fleet maintenance history, fuel & hire billing, and hydraulic hose accounting with zero duplicate asset codes.",
+      "One shared asset ID connecting maintenance, fuel billing, and hydraulic repair costs.",
     modules: [
       {
         id: "workshop-one",
@@ -248,7 +248,7 @@ export const portfolioData: PortfolioData = {
         title: "Workshop & Stores Management",
         systemName: "WorkshopOne",
         summary:
-          "Full-stack enterprise ERP uniting 18 operational modules, 355 granular RBAC capabilities, and 11 user roles — replacing 5 manual books with gated job-card closure controls, stores MRN/GRN/MTN tracking, and an automated 14-sheet monthly cost pack.",
+          "Replaced 5 manual books with an 18-module Node.js & PostgreSQL ERP featuring 355 RBAC permissions and locked job-card costing.",
         impactBadge: "18 Modules · 355 RBAC Perms",
         metrics: [
           { label: "Machine Records", value: "1,245" },
@@ -257,10 +257,9 @@ export const portfolioData: PortfolioData = {
           { label: "Monthly Cost Pack", value: "14-Sheet Auto" },
         ],
         highlights: [
-          "Replaced disconnected paper books and site spreadsheets across workshop job costing, stores & lubricants, and serial-tracked tyre/battery control.",
-          "Enforced server-side job-card pricing-before-closure controls so no card closes until parts, lubricants, and labour are priced into an immutable snapshot.",
-          "Engineered a learning alias resolver powering Asset 360° profiles that unify lifetime labour, parts, lubricants, and fuel costs per machine.",
-          "Built enterprise RBAC covering 355 capabilities across 6 domains, store/site scoping, TOTP 2FA, and automated ExcelJS 14-sheet monthly cost packs.",
+          "Unified job cards, stores (MRN/GRN/MTN), lubricants, tyres, and batteries.",
+          "Server-enforced price locking before closure plus Asset 360° lifetime cost views.",
+          "Automated 14-sheet monthly cost pack export with TOTP 2FA security.",
         ],
         stack: [
           "Node.js & Express",
@@ -275,35 +274,35 @@ export const portfolioData: PortfolioData = {
             alt: "WorkshopOne Master Fleet and Workshop Cockpit showing active assets, storage tanks, and quick actions",
             title: "Master Fleet Cockpit",
             caption:
-              "Executive control tower uniting live fleet health (1,422/1,480 active assets), open repair jobs, monthly fuel spend, bulk tank levels, and finalized hire revenue.",
+              "Live overview of 1,422/1,480 active assets, open jobs, tank levels, and hire revenue.",
           },
           {
             src: "/images/erp-job-cards.webp",
             alt: "WorkshopOne Job Cards Lifecycle Monitor showing approval counts and closure blockers",
             title: "Job Cards Lifecycle",
             caption:
-              "State-machine maintenance workflow tracking job requests, workshop floor execution, partial closures, and missing-price closure blockers before sign-off.",
+              "Tracks job approvals, floor execution, and missing-price closure blockers.",
           },
           {
             src: "/images/erp-stores-pipeline.webp",
             alt: "WorkshopOne Stores and Warehouse Pipeline showing MRN, GRN, issue, and transfer queues",
             title: "Stores & MRN Pipeline",
             caption:
-              "End-to-end spare-parts logistics monitor tracking MRN approvals, unpriced GRNs, ready-to-issue stock, short deliveries, and inter-store transfers (MTN).",
+              "Monitors MRN requests, unpriced GRNs, ready-to-issue parts, and site transfers.",
           },
           {
             src: "/images/erp-asset-360.webp",
             alt: "WorkshopOne Asset 360 Machine Profile for CASE Excavator HEX-43 showing 3-system lifetime cost",
             title: "Asset 360° Profile",
             caption:
-              "Single source of truth per machine (CASE Excavator HEX-43), unifying lifetime labour, parts, oil, and fuel burn with open job cards and dispense logs.",
+              "Lifetime labour, parts, oil, and diesel costs per machine (shown: Excavator HEX-43).",
           },
           {
             src: "/images/erp-rbac-matrix.webp",
             alt: "WorkshopOne Access Control RBAC matrix managing 355 granular capabilities and 2FA settings",
             title: "Enterprise RBAC Matrix",
             caption:
-              "Fine-grained security matrix managing 355 capabilities across 6 operational domains, section clearance presets, approval limits, and TOTP 2FA policies.",
+              "355 granular permissions across 6 domains with approval limits and 2FA policies.",
           },
         ],
       },
@@ -314,7 +313,7 @@ export const portfolioData: PortfolioData = {
         title: "Fuel, Hire & Client Billing",
         systemName: "Fuel System V2",
         summary:
-          "Operational bulk fuel control, fleet P&L costing, and tax-compliant client billing spanning 770 machines, 44 site tanks/bowsers, and Rs. 7.23M+ in monthly diesel — automating dipstick variance alerts, 564 rate cards, and immutable SSCL & VAT invoices.",
+          "Tracks 44 site tanks, 770 machines, and Rs. 7.23M+ monthly diesel with automated SSCL/VAT billing and fleet P&L.",
         impactBadge: "38 Unbacked Bills Blocked",
         metrics: [
           { label: "Machines Covered", value: "770" },
@@ -323,10 +322,9 @@ export const portfolioData: PortfolioData = {
           { label: "Active Rate Cards", value: "564" },
         ],
         highlights: [
-          "Managed 44 fixed site tanks and mobile bowsers with live stock gauges, low-stock warnings, dipstick variance checks, and tank-to-tank transfers.",
-          "Tracked 13,691 fuel issue logs across 770 machines covering Rs. 7.23M+ in monthly diesel with automated fuel-loss anomaly detection.",
-          "Issued 704 client tax bills incorporating Sri Lankan SSCL (2.5%) & VAT (18%) rules tied to site-wise allocation and 564 structured machine rate cards.",
-          "Implemented fuel-integrity checks and immutable finalized invoices that blocked 38 unbacked invoices (~Rs. 9.6M) and unified 57-site fleet P&L.",
+          "Live tank & mobile bowser gauges with automatic dipstick variance alerts.",
+          "704 immutable SSCL (2.5%) & VAT (18%) invoices tied to 564 rate cards.",
+          "Fuel-integrity checks blocked 38 unbacked invoices (~Rs. 9.6M) across 57 sites.",
         ],
         stack: [
           "Fuel System V2",
@@ -340,21 +338,21 @@ export const portfolioData: PortfolioData = {
             alt: "Storage Tanks and Mobile Bowsers dashboard tracking 44 site tanks and dip variances",
             title: "Bulk Tanks & Bowsers",
             caption:
-              "Bulk diesel management across 44 fixed site tanks and mobile bowsers with live capacity gauges, low-stock alerts, dipstick variance flags, and transfer history.",
+              "Live diesel gauges, low-stock warnings, and dipstick variance alerts across 44 tanks.",
           },
           {
             src: "/images/erp-vehicle-pnl.webp",
             alt: "Vehicle Costing and Profitability P&L dashboard across 57 project sites",
             title: "Vehicle Costing P&L",
             caption:
-              "Monthly fleet profitability view combining machine hire revenue against workshop repairs, servicing, and diesel burn across 57 project sites.",
+              "Net profit per machine combining hire revenue, repairs, service, and diesel burn.",
           },
           {
             src: "/images/erp-monthly-history.webp",
             alt: "Multi-Month Workshop Cost History table covering 14 months of labour, purchases, oil, and service",
             title: "14-Month Cost History",
             caption:
-              "Rolling 14-month expenditure ledger broken down by mechanic labour, head-office purchases, local purchases, lubricants, and servicing with instant drill-down.",
+              "Rolling 14-month cost breakdown across labour, parts, lubricants, and servicing.",
           },
         ],
       },
@@ -365,7 +363,7 @@ export const portfolioData: PortfolioData = {
         title: "Hydraulic Hose Repair Billing",
         systemName: "Hydraulic Hose Module",
         summary:
-          "Dedicated hydraulic crimping bench and smart billing terminal managing 143 stocked hose, ferrule, and fitting SKUs with single-action invoicing, atomic stock deduction, double-entry general ledger postings, and 60.6% average margin visibility.",
+          "Smart crimping-bench billing for 143 hose & fitting SKUs with atomic stock deduction and 60.6% margin visibility.",
         impactBadge: "60.6% Avg Margin Visibility",
         metrics: [
           { label: "Stock Items Tracked", value: "143" },
@@ -374,10 +372,9 @@ export const portfolioData: PortfolioData = {
           { label: "Accounting", value: "Double-Entry GL" },
         ],
         highlights: [
-          "Tracked 143 hydraulic hose, ferrule, adapter, and BSP fitting SKUs with automated minimum reorder notifications to prevent bench delays.",
-          "Built single-action invoicing paired with atomic stock deduction and double-entry general ledger postings secured via HttpOnly authenticated sessions.",
-          "Delivered real-time 60.6% average margin visibility across hose assembly and crimping bench jobs to guide pricing and procurement.",
-          "Linked every hydraulic job card and billing entry directly to the canonical master machine ID for fleet-wide P&L reconciliation.",
+          "Single-action invoicing paired with automatic stock deduction and reorder alerts.",
+          "Double-entry general ledger postings with live 60.6% average margin tracking.",
+          "Every hose job links directly to the master machine ID for fleet P&L.",
         ],
         stack: [
           "Single-Action Invoicing",
@@ -391,14 +388,14 @@ export const portfolioData: PortfolioData = {
             alt: "Hydraulic Hose Shop and Smart Billing overview showing low-stock BSP fitting alerts and billing ledger",
             title: "Hydraulic Hose Terminal",
             caption:
-              "Integrated crimping bench and smart billing terminal with low-stock hose/fitting alerts, workshop job cards, labour bills, and double-entry general ledger.",
+              "Crimping jobs, low-stock fitting alerts, smart invoicing, and double-entry ledger.",
           },
           {
             src: "/images/erp-workshop-dashboard.webp",
             alt: "Unified Workshop Operations Dashboard with quick actions, approvals, and job pipeline",
             title: "Operations Dashboard",
             caption:
-              "Central workshop operations console unifying quick job actions, certification queues, job-card throughput, and stores inventory status.",
+              "Central console for quick job actions, approvals, and stores status.",
           },
         ],
       },
