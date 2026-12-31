@@ -7,12 +7,14 @@ export function ExperienceTimeline() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-20 border-b border-border/60 py-20 sm:py-28"
+      className="section-wash-emerald scroll-mt-20 border-b border-border/60 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
         {/* Section Header */}
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-primary">Background</p>
+          <p className="text-sm font-medium text-accent-experience">
+            Background
+          </p>
           <h2
             id="experience-heading"
             className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-4xl"
@@ -44,7 +46,7 @@ export function ExperienceTimeline() {
                     {item.role}
                   </h3>
                   {item.current && (
-                    <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                    <span className="rounded-full bg-accent-experience/15 px-2.5 py-0.5 text-[11px] font-medium text-accent-experience">
                       Current
                     </span>
                   )}
@@ -85,10 +87,10 @@ export function ExperienceTimeline() {
               <article
                 key={edu.id}
                 id={`edu-${edu.id}`}
-                className="rounded-2xl border border-border/70 bg-card p-6"
+                className="rounded-2xl border border-border/70 bg-card p-6 transition-colors hover:border-accent-experience/40"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-medium text-primary">
+                  <span className="font-medium text-accent-experience">
                     {edu.shortInstitution}
                   </span>
                   <span className="tabular-nums-mono text-muted-foreground">
@@ -112,7 +114,7 @@ export function ExperienceTimeline() {
             <h3 className="text-sm font-semibold text-foreground">
               Certifications
             </h3>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs text-accent-experience font-medium">
               {experience.certifications.length} credentials
             </span>
           </div>
@@ -122,7 +124,7 @@ export function ExperienceTimeline() {
               <li
                 key={cert.id}
                 id={cert.id}
-                className="flex items-center justify-between gap-4 rounded-xl border border-border/60 bg-card px-4 py-3.5"
+                className="flex items-center justify-between gap-4 rounded-xl border border-border/60 bg-card px-4 py-3.5 transition-colors hover:border-accent-experience/35"
               >
                 <span className="text-sm font-medium text-foreground">
                   {cert.name}

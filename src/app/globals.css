@@ -10,6 +10,11 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-heading: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-accent-erp: var(--accent-erp);
+  --color-accent-projects: var(--accent-projects);
+  --color-accent-experience: var(--accent-experience);
+  --color-accent-skills: var(--accent-skills);
+  --color-accent-contact: var(--accent-contact);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -53,6 +58,13 @@
   --input: #d4d4d8;
   --ring: #d97706;
   --radius: 0.875rem;
+
+  /* Harmonious section-coded color pattern (Light Mode) */
+  --accent-erp: #d97706;
+  --accent-projects: #0284c7;
+  --accent-experience: #059669;
+  --accent-skills: #2563eb;
+  --accent-contact: #d97706;
 }
 
 .dark {
@@ -74,6 +86,13 @@
   --border: #27272a;
   --input: #27272a;
   --ring: #f59e0b;
+
+  /* Harmonious section-coded color pattern (Dark Mode) */
+  --accent-erp: #f59e0b;
+  --accent-projects: #38bdf8;
+  --accent-experience: #10b981;
+  --accent-skills: #60a5fa;
+  --accent-contact: #f59e0b;
 }
 
 @layer base {
@@ -90,14 +109,37 @@
   }
 }
 
-/* Subtle top ambient sheen for modern depth without visual clutter */
-.bg-subtle-glow {
+/* Subtle section ambient washes for modern depth and color rhythm */
+.section-wash-amber {
   background-image: radial-gradient(
-    ellipse 70% 40% at 50% -10%,
-    color-mix(in srgb, var(--primary) 10%, transparent),
-    transparent 70%
+    ellipse 65% 42% at 50% 0%,
+    color-mix(in srgb, var(--accent-erp) 11%, transparent),
+    transparent 72%
   );
-  background-repeat: no-repeat;
+}
+
+.section-wash-sky {
+  background-image: radial-gradient(
+    ellipse 65% 42% at 50% 0%,
+    color-mix(in srgb, var(--accent-projects) 11%, transparent),
+    transparent 72%
+  );
+}
+
+.section-wash-emerald {
+  background-image: radial-gradient(
+    ellipse 65% 42% at 50% 0%,
+    color-mix(in srgb, var(--accent-experience) 10%, transparent),
+    transparent 72%
+  );
+}
+
+.section-wash-cobalt {
+  background-image: radial-gradient(
+    ellipse 65% 42% at 50% 0%,
+    color-mix(in srgb, var(--accent-skills) 10%, transparent),
+    transparent 72%
+  );
 }
 
 .tabular-nums-mono {

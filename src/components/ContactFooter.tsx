@@ -88,12 +88,16 @@ export function ContactFooter() {
   ];
 
   return (
-    <footer id="contact" aria-labelledby="contact-heading" className="scroll-mt-20">
+    <footer
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="section-wash-amber scroll-mt-20"
+    >
       <div className="mx-auto max-w-5xl px-5 py-20 sm:px-6 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left: Clean Contact CTA */}
           <div className="lg:col-span-6">
-            <p className="text-sm font-medium text-primary">Contact</p>
+            <p className="text-sm font-medium text-accent-contact">Contact</p>
             <h2
               id="contact-heading"
               className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-4xl"
@@ -137,14 +141,14 @@ export function ContactFooter() {
                   href={channel.href}
                   target={channel.external ? "_blank" : undefined}
                   rel={channel.external ? "noopener noreferrer" : undefined}
-                  className="group flex flex-col justify-between rounded-2xl border border-border/70 bg-card p-5 transition-colors hover:border-foreground/20 hover:bg-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group flex flex-col justify-between rounded-2xl border border-border/70 bg-card p-5 transition-colors hover:border-accent-contact/45 hover:bg-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                      <Icon className="size-4 text-primary" />
+                      <Icon className="size-4 text-accent-contact" />
                       {channel.label}
                     </span>
-                    <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                    <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-contact" />
                   </div>
 
                   <p className="mt-3 truncate text-[13px] font-medium text-foreground">

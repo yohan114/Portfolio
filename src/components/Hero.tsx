@@ -1,6 +1,13 @@
 import { ArrowRight, Download } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
+const KPI_ACCENTS = [
+  "text-accent-erp",
+  "text-accent-projects",
+  "text-accent-experience",
+  "text-accent-erp",
+];
+
 export function Hero() {
   const { profile, hero, contact } = portfolioData;
 
@@ -8,26 +15,26 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="border-b border-border/60"
+      className="section-wash-amber border-b border-border/60"
     >
-      <div className="mx-auto max-w-5xl px-5 pb-16 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:pt-28">
+      <div className="mx-auto max-w-5xl px-5 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:pt-20">
         <div className="max-w-3xl">
-          <p className="text-sm font-medium text-primary">
+          <p className="text-sm font-medium text-accent-erp">
             {profile.currentRoleSummary} &middot; {contact.location}
           </p>
 
           <h1
             id="hero-heading"
-            className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[3.5rem]"
+            className="mt-3.5 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[3.35rem]"
           >
             {profile.headline}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
             {profile.subheadline}
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={hero.primaryCta.href}
               id="hero-cta-erp"
@@ -49,17 +56,21 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Clean Minimal 4-KPI Row */}
+        {/* Clean Minimal 4-KPI Row — sized to sit cleanly above the fold */}
         <div
           aria-label="Key operational metrics"
-          className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border/60 pt-10 sm:mt-20 lg:grid-cols-4"
+          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border/60 pt-8 sm:mt-14 lg:grid-cols-4"
         >
-          {hero.kpis.map((kpi) => (
+          {hero.kpis.map((kpi, idx) => (
             <div key={kpi.id} id={`kpi-${kpi.id}`}>
-              <p className="tabular-nums-mono whitespace-nowrap text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              <p
+                className={`tabular-nums-mono whitespace-nowrap text-2xl font-semibold tracking-tight sm:text-3xl ${
+                  KPI_ACCENTS[idx % KPI_ACCENTS.length]
+                }`}
+              >
                 {kpi.value}
               </p>
-              <p className="mt-1.5 text-sm font-medium text-foreground/90">
+              <p className="mt-1.5 text-sm font-medium text-foreground">
                 {kpi.label}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

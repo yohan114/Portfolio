@@ -51,12 +51,14 @@ export function ErpCaseStudy() {
     <section
       id="erp-case-study"
       aria-labelledby="erp-case-study-heading"
-      className="scroll-mt-20 border-b border-border/60 py-20 sm:py-28"
+      className="section-wash-amber scroll-mt-20 border-b border-border/60 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
         {/* Clean Section Header */}
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-primary">Flagship Case Study</p>
+          <p className="text-sm font-medium text-accent-erp">
+            Flagship Case Study
+          </p>
           <h2
             id="erp-case-study-heading"
             className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-4xl"
@@ -72,7 +74,7 @@ export function ErpCaseStudy() {
         <div
           role="tablist"
           aria-label="In-house ERP platform modules"
-          className="mt-10 inline-flex w-full flex-wrap gap-1.5 rounded-2xl bg-secondary/80 p-1.5 sm:w-auto sm:rounded-full"
+          className="mt-10 inline-flex w-full flex-wrap gap-1.5 rounded-2xl border border-border/60 bg-secondary/70 p-1.5 sm:w-auto sm:rounded-full"
         >
           {erpCaseStudy.modules.map((mod, index) => {
             const isActive = mod.id === activeModule.id;
@@ -90,7 +92,7 @@ export function ErpCaseStudy() {
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
                 className={`flex-1 rounded-xl px-4 py-2 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none sm:rounded-full sm:px-5 sm:text-sm cursor-pointer ${
                   isActive
-                    ? "bg-background text-foreground shadow-sm"
+                    ? "bg-accent-erp/15 text-accent-erp ring-1 ring-accent-erp/40 shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -105,20 +107,20 @@ export function ErpCaseStudy() {
           role="tabpanel"
           id={`erp-panel-${activeModule.id}`}
           aria-labelledby={`erp-tab-${activeModule.id}`}
-          className="mt-8 overflow-hidden rounded-2xl border border-border/70 bg-card"
+          className="mt-8 overflow-hidden rounded-2xl border border-accent-erp/25 bg-card shadow-sm"
         >
           <div className="grid lg:grid-cols-12">
             {/* Left: Narrative & Outcomes */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-xs font-medium text-primary">
+                  <span className="text-xs font-medium text-accent-erp">
                     {activeModule.systemName}
                   </span>
                   <span aria-hidden="true" className="text-border">
                     &middot;
                   </span>
-                  <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-foreground/85">
+                  <span className="rounded-full bg-accent-erp/12 px-2.5 py-0.5 text-xs font-medium text-accent-erp">
                     {activeModule.impactBadge}
                   </span>
                 </div>
@@ -139,7 +141,7 @@ export function ErpCaseStudy() {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-accent-erp"
                       />
                       <span>{item}</span>
                     </li>
@@ -148,7 +150,7 @@ export function ErpCaseStudy() {
               </div>
 
               {/* Quiet Tech Stack Pills */}
-              <div className="mt-7 flex flex-wrap gap-2 pt-5 border-t border-border/60">
+              <div className="mt-7 flex flex-wrap gap-2 border-t border-border/60 pt-5">
                 {activeModule.stack.map((tag) => (
                   <span
                     key={tag}
@@ -169,7 +171,7 @@ export function ErpCaseStudy() {
                     key={metric.label}
                     className="rounded-xl border border-border/60 bg-card p-3.5 sm:p-4"
                   >
-                    <p className="tabular-nums-mono text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                    <p className="tabular-nums-mono text-lg font-semibold tracking-tight text-accent-erp sm:text-xl">
                       {metric.value}
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
@@ -187,7 +189,7 @@ export function ErpCaseStudy() {
                     id="erp-expand-screenshot"
                     onClick={() => setLightboxOpen(true)}
                     aria-label={`Inspect ${currentSlide.title} fullscreen`}
-                    className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/70 bg-background text-left transition-colors hover:border-foreground/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                    className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/70 bg-background text-left transition-colors hover:border-accent-erp/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                   >
                     <Image
                       src={currentSlide.src}
@@ -197,7 +199,7 @@ export function ErpCaseStudy() {
                       className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
                     />
                     <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-                      <Maximize2 className="size-3" />
+                      <Maximize2 className="size-3 text-amber-400" />
                       Expand
                     </span>
                   </button>
@@ -221,7 +223,7 @@ export function ErpCaseStudy() {
                             onClick={() => setActiveSlideIndex(idx)}
                             className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                               isCurrent
-                                ? "bg-foreground text-background"
+                                ? "bg-accent-erp text-primary-foreground"
                                 : "bg-secondary text-muted-foreground hover:text-foreground"
                             }`}
                           >

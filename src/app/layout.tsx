@@ -31,7 +31,8 @@ const themeInitScript = `
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://yohan-portfolio.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      "https://portfolio-sigma-six-ewox3oqysf.vercel.app"
   ),
   title: {
     default: portfolioData.profile.siteTitle,
@@ -95,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground bg-subtle-glow">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
       </body>
     </html>

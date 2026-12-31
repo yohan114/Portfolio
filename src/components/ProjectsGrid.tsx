@@ -35,13 +35,15 @@ export function ProjectsGrid() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 border-b border-border/60 py-20 sm:py-28"
+      className="section-wash-sky scroll-mt-20 border-b border-border/60 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
-        {/* Clean Header + Segmented Filter Pills */}
+        {/* Clean Header + Sky-Blue Segmented Filter Pills */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <p className="text-sm font-medium text-primary">Selected Work</p>
+            <p className="text-sm font-medium text-accent-projects">
+              Selected Work
+            </p>
             <h2
               id="projects-heading"
               className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-4xl"
@@ -53,7 +55,7 @@ export function ProjectsGrid() {
           <div
             role="group"
             aria-label="Filter projects by discipline"
-            className="inline-flex w-fit flex-wrap gap-1 rounded-full bg-secondary/80 p-1"
+            className="inline-flex w-fit flex-wrap gap-1 rounded-full border border-border/60 bg-secondary/70 p-1"
           >
             {projects.filters.map((filter) => {
               const isActive = activeFilter === filter;
@@ -67,7 +69,7 @@ export function ProjectsGrid() {
                   onClick={() => setActiveFilter(filter)}
                   className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm cursor-pointer ${
                     isActive
-                      ? "bg-background text-foreground shadow-sm"
+                      ? "bg-accent-projects/15 text-accent-projects ring-1 ring-accent-projects/40 shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -88,7 +90,7 @@ export function ProjectsGrid() {
               <article
                 key={project.id}
                 id={`project-card-${project.id}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-200 hover:border-foreground/20 hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-200 hover:border-accent-projects/45 hover:shadow-md"
               >
                 {/* Visual Preview */}
                 {cover && (
@@ -118,12 +120,12 @@ export function ProjectsGrid() {
                     <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
                       {gallery.length > 1 ? (
                         <>
-                          <Images className="size-3" />
+                          <Images className="size-3 text-sky-400" />
                           <span>{gallery.length} views</span>
                         </>
                       ) : (
                         <>
-                          <Maximize2 className="size-3" />
+                          <Maximize2 className="size-3 text-sky-400" />
                           <span>Preview</span>
                         </>
                       )}
@@ -136,12 +138,12 @@ export function ProjectsGrid() {
                     <span className="text-muted-foreground">
                       {project.organization}
                     </span>
-                    <span className="font-medium text-primary">
+                    <span className="rounded-full bg-accent-projects/12 px-2.5 py-0.5 font-medium text-accent-projects">
                       {project.impactMetric}
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 text-lg font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-3 text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent-projects">
                     {project.title}
                   </h3>
 
@@ -149,7 +151,7 @@ export function ProjectsGrid() {
                     {project.summary}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-border/60">
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-border/60 pt-4">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
@@ -181,7 +183,9 @@ export function ProjectsGrid() {
               <div key={domain.label}>
                 <p className="text-xs font-medium text-foreground">
                   {domain.label}{" "}
-                  <span className="text-primary">&middot; {domain.count}</span>
+                  <span className="text-accent-projects">
+                    &middot; {domain.count}
+                  </span>
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   {domain.highlights}
