@@ -7,24 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --color-industrial-amber: var(--accent-amber);
-  --color-industrial-blue: var(--accent-blue);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -41,88 +26,54 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
 }
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #fafafa;
+  --card-foreground: #09090b;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #09090b;
   --primary: #d97706;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
   --accent: #fef3c7;
   --accent-foreground: #92400e;
   --destructive: #dc2626;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
   --ring: #d97706;
-  --accent-amber: #d97706;
-  --accent-blue: #2563eb;
-  --grid-line: rgba(15, 23, 42, 0.05);
-  --chart-1: #d97706;
-  --chart-2: #2563eb;
-  --chart-3: #0f766e;
-  --chart-4: #475569;
-  --chart-5: #94a3b8;
-  --radius: 0.5rem;
-  --sidebar: #f8fafc;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #d97706;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #d97706;
+  --radius: 0.875rem;
 }
 
 .dark {
-  --background: #0b0f17;
-  --foreground: #f3f4f6;
-  --card: #111827;
-  --card-foreground: #f3f4f6;
-  --popover: #111827;
-  --popover-foreground: #f3f4f6;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111114;
+  --card-foreground: #fafafa;
+  --popover: #111114;
+  --popover-foreground: #fafafa;
   --primary: #f59e0b;
-  --primary-foreground: #0b0f17;
-  --secondary: #161f30;
-  --secondary-foreground: #e5e7eb;
-  --muted: #161f30;
-  --muted-foreground: #9ca3af;
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
+  --primary-foreground: #09090b;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
   --destructive: #ef4444;
-  --border: #1f2937;
-  --input: #1f2937;
+  --border: #27272a;
+  --input: #27272a;
   --ring: #f59e0b;
-  --accent-amber: #f59e0b;
-  --accent-blue: #3b82f6;
-  --grid-line: rgba(148, 163, 184, 0.06);
-  --chart-1: #f59e0b;
-  --chart-2: #3b82f6;
-  --chart-3: #10b981;
-  --chart-4: #94a3b8;
-  --chart-5: #475569;
-  --sidebar: #111827;
-  --sidebar-foreground: #f3f4f6;
-  --sidebar-primary: #f59e0b;
-  --sidebar-primary-foreground: #0b0f17;
-  --sidebar-accent: #161f30;
-  --sidebar-accent-foreground: #f3f4f6;
-  --sidebar-border: #1f2937;
-  --sidebar-ring: #f59e0b;
 }
 
 @layer base {
@@ -139,12 +90,14 @@
   }
 }
 
-/* Subtle engineering drafting grid background requested in PLAN.md */
-.bg-industrial-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Subtle top ambient sheen for modern depth without visual clutter */
+.bg-subtle-glow {
+  background-image: radial-gradient(
+    ellipse 70% 40% at 50% -10%,
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
 }
 
 .tabular-nums-mono {

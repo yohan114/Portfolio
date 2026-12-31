@@ -52,19 +52,17 @@ export function ImageLightbox({
       aria-label={current.title}
       id="media-lightbox"
       onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-2xl"
       >
-        {/* Top Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-4 border-b border-border/60 px-5 py-3.5 sm:px-6">
           <div className="min-w-0">
             {contextLabel && (
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-primary">
-                {contextLabel}
-              </p>
+              <p className="text-xs font-medium text-primary">{contextLabel}</p>
             )}
             <h3 className="truncate text-sm font-semibold text-foreground sm:text-base">
               {current.title}
@@ -73,9 +71,8 @@ export function ImageLightbox({
 
           <div className="flex shrink-0 items-center gap-3">
             {hasMultiple && (
-              <span className="tabular-nums-mono font-mono text-xs text-muted-foreground">
-                {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(slides.length).padStart(2, "0")}
+              <span className="tabular-nums-mono text-xs text-muted-foreground">
+                {activeIndex + 1} / {slides.length}
               </span>
             )}
             <button
@@ -83,15 +80,15 @@ export function ImageLightbox({
               id="lightbox-close"
               onClick={onClose}
               aria-label="Close image preview"
-              className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:border-primary/60 hover:text-primary cursor-pointer"
+              className="inline-flex size-8 items-center justify-center rounded-full bg-secondary text-foreground transition-colors hover:bg-accent cursor-pointer"
             >
               <X className="size-4" />
             </button>
           </div>
         </div>
 
-        {/* Main Image Viewport */}
-        <div className="relative flex min-h-[260px] flex-1 items-center justify-center bg-background/95 p-3 sm:min-h-[420px] sm:p-6">
+        {/* Viewport */}
+        <div className="relative flex min-h-[260px] flex-1 items-center justify-center bg-background p-3 sm:min-h-[420px] sm:p-6">
           <div className="relative h-[55vh] w-full sm:h-[64vh]">
             <Image
               src={current.src}
@@ -112,7 +109,7 @@ export function ImageLightbox({
                   onNavigate((activeIndex - 1 + slides.length) % slides.length)
                 }
                 aria-label="Previous image"
-                className="absolute left-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-md border border-border bg-card/90 text-foreground shadow-md backdrop-blur-sm transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                className="absolute left-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-secondary cursor-pointer"
               >
                 <ChevronLeft className="size-5" />
               </button>
@@ -121,7 +118,7 @@ export function ImageLightbox({
                 id="lightbox-next"
                 onClick={() => onNavigate((activeIndex + 1) % slides.length)}
                 aria-label="Next image"
-                className="absolute right-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-md border border-border bg-card/90 text-foreground shadow-md backdrop-blur-sm transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                className="absolute right-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-secondary cursor-pointer"
               >
                 <ChevronRight className="size-5" />
               </button>
@@ -129,8 +126,8 @@ export function ImageLightbox({
           )}
         </div>
 
-        {/* Caption & Slide Strip */}
-        <div className="border-t border-border bg-card px-4 py-3 sm:px-6">
+        {/* Caption & Slide Pills */}
+        <div className="border-t border-border/60 bg-card px-5 py-3.5 sm:px-6">
           <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
             {current.caption}
           </p>
@@ -142,13 +139,13 @@ export function ImageLightbox({
                   key={slide.src}
                   type="button"
                   onClick={() => onNavigate(idx)}
-                  className={`rounded border px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     idx === activeIndex
-                      ? "border-primary bg-primary/15 font-semibold text-primary"
-                      : "border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                      ? "bg-foreground text-background"
+                      : "bg-secondary text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {String(idx + 1).padStart(2, "0")} &middot; {slide.title}
+                  {slide.title}
                 </button>
               ))}
             </div>

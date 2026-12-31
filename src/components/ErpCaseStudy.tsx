@@ -2,22 +2,9 @@
 
 import Image from "next/image";
 import { useState, type KeyboardEvent } from "react";
-import {
-  Database,
-  Fuel,
-  Gauge,
-  Layers,
-  Maximize2,
-  Wrench,
-} from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { portfolioData, type ErpModule } from "@/data/portfolio";
-
-const moduleIcons: Record<string, typeof Wrench> = {
-  "workshop-one": Wrench,
-  "fuel-system-v2": Fuel,
-  "hydraulic-hose": Gauge,
-};
 
 export function ErpCaseStudy() {
   const { erpCaseStudy } = portfolioData;
@@ -64,17 +51,15 @@ export function ErpCaseStudy() {
     <section
       id="erp-case-study"
       aria-labelledby="erp-case-study-heading"
-      className="scroll-mt-20 border-b border-border/80 py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-20 border-b border-border/60 py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
-            {erpCaseStudy.sectionCode}
-          </p>
+      <div className="mx-auto max-w-5xl px-5 sm:px-6">
+        {/* Clean Section Header */}
+        <div className="max-w-2xl">
+          <p className="text-sm font-medium text-primary">Flagship Case Study</p>
           <h2
             id="erp-case-study-heading"
-            className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
+            className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-4xl"
           >
             {erpCaseStudy.title}
           </h2>
@@ -83,15 +68,14 @@ export function ErpCaseStudy() {
           </p>
         </div>
 
-        {/* 3-Module Interactive Tab Bar */}
+        {/* Modern Segmented Pill Tabs */}
         <div
           role="tablist"
           aria-label="In-house ERP platform modules"
-          className="mt-10 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+          className="mt-10 inline-flex w-full flex-wrap gap-1.5 rounded-2xl bg-secondary/80 p-1.5 sm:w-auto sm:rounded-full"
         >
           {erpCaseStudy.modules.map((mod, index) => {
             const isActive = mod.id === activeModule.id;
-            const Icon = moduleIcons[mod.id] ?? Layers;
 
             return (
               <button
@@ -104,42 +88,13 @@ export function ErpCaseStudy() {
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => selectModule(mod.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`group relative flex flex-col items-start rounded-lg border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer ${
+                className={`flex-1 rounded-xl px-4 py-2 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none sm:rounded-full sm:px-5 sm:text-sm cursor-pointer ${
                   isActive
-                    ? "border-primary bg-card text-foreground shadow-sm"
-                    : "border-border bg-card/50 text-muted-foreground hover:border-border/90 hover:bg-card hover:text-foreground"
+                    ? "bg-background text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span
-                    className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${
-                      isActive ? "text-primary" : "text-muted-foreground"
-                    }`}
-                  >
-                    {mod.code}
-                  </span>
-                  <Icon
-                    className={`size-4 ${
-                      isActive
-                        ? "text-primary"
-                        : "text-muted-foreground transition-colors group-hover:text-foreground"
-                    }`}
-                  />
-                </div>
-
-                <span className="mt-2 text-sm font-semibold text-foreground sm:text-[15px]">
-                  {mod.tabLabel}
-                </span>
-                <span className="mt-0.5 font-mono text-xs text-muted-foreground">
-                  {mod.systemName}
-                </span>
-
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-0.5 bg-primary"
-                  />
-                )}
+                {mod.tabLabel}
               </button>
             );
           })}
@@ -150,59 +105,54 @@ export function ErpCaseStudy() {
           role="tabpanel"
           id={`erp-panel-${activeModule.id}`}
           aria-labelledby={`erp-tab-${activeModule.id}`}
-          className="mt-4 overflow-hidden rounded-xl border border-border bg-card/95 shadow-sm"
+          className="mt-8 overflow-hidden rounded-2xl border border-border/70 bg-card"
         >
-          <div className="grid divide-y divide-border lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-            {/* Left Column: Narrative, Controls & Stack */}
-            <div className="p-6 sm:p-8 lg:col-span-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
-                  <span className="font-semibold text-primary">
-                    {activeModule.code}
+          <div className="grid lg:grid-cols-12">
+            {/* Left: Narrative & Outcomes */}
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="text-xs font-medium text-primary">
+                    {activeModule.systemName}
                   </span>
-                  <span>/</span>
-                  <span>{activeModule.systemName}</span>
+                  <span aria-hidden="true" className="text-border">
+                    &middot;
+                  </span>
+                  <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-foreground/85">
+                    {activeModule.impactBadge}
+                  </span>
                 </div>
 
-                <span className="inline-flex items-center rounded border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-primary">
-                  {activeModule.impactBadge}
-                </span>
-              </div>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                  {activeModule.title}
+                </h3>
 
-              <h3 className="mt-4 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                {activeModule.title}
-              </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {activeModule.summary}
+                </p>
 
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-                {activeModule.summary}
-              </p>
-
-              {/* Engineering Controls List */}
-              <div className="mt-6">
-                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                  Operational Controls &amp; Engineering Outcomes
-                </h4>
-                <ol className="mt-3 space-y-3">
-                  {activeModule.highlights.map((item, idx) => (
+                <ul className="mt-6 space-y-3">
+                  {activeModule.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-foreground/90"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-foreground/85"
                     >
-                      <span className="tabular-nums-mono mt-0.5 shrink-0 text-xs font-semibold text-primary">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
 
-              {/* Stack & Control Tags */}
-              <div className="mt-7 flex flex-wrap gap-2 border-t border-border pt-5">
+              {/* Quiet Tech Stack Pills */}
+              <div className="mt-7 flex flex-wrap gap-2 pt-5 border-t border-border/60">
                 {activeModule.stack.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded border border-border bg-secondary/70 px-2.5 py-1 font-mono text-[11px] text-foreground/90"
+                    className="rounded-full bg-secondary px-3 py-1 text-xs text-muted-foreground"
                   >
                     {tag}
                   </span>
@@ -210,93 +160,75 @@ export function ErpCaseStudy() {
               </div>
             </div>
 
-            {/* Right Column: 2x2 Metric Grid + Live Sanitized ERP Screenshot Gallery */}
-            <div className="flex flex-col divide-y divide-border bg-background/40 lg:col-span-6">
-              {/* 2x2 Precision Metric Readout */}
-              <div className="grid grid-cols-2 gap-px bg-border">
+            {/* Right: Metrics + Clean Screenshot Showcase */}
+            <div className="flex flex-col justify-between border-t border-border/60 bg-background/40 p-6 sm:p-8 lg:col-span-6 lg:border-l lg:border-t-0">
+              {/* Clean 4-Metric Grid */}
+              <div className="grid grid-cols-2 gap-4 sm:gap-5">
                 {activeModule.metrics.map((metric) => (
-                  <div key={metric.label} className="bg-card p-4 sm:p-5">
-                    <p className="tabular-nums-mono text-lg font-semibold tracking-tight text-primary sm:text-2xl">
+                  <div
+                    key={metric.label}
+                    className="rounded-xl border border-border/60 bg-card p-3.5 sm:p-4"
+                  >
+                    <p className="tabular-nums-mono text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                       {metric.value}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {metric.label}
                     </p>
                   </div>
                 ))}
               </div>
 
-              {/* Interactive Sanitized Screenshot Showcase */}
+              {/* Screenshot Preview */}
               {currentSlide && (
-                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                  <div>
-                    <div className="mb-2.5 flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                        {currentSlide.title}
-                      </span>
-                      <button
-                        type="button"
-                        id="erp-expand-screenshot"
-                        onClick={() => setLightboxOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/60 hover:text-primary cursor-pointer"
-                      >
-                        <Maximize2 className="size-3" />
-                        <span>Expand</span>
-                      </button>
-                    </div>
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    id="erp-expand-screenshot"
+                    onClick={() => setLightboxOpen(true)}
+                    aria-label={`Inspect ${currentSlide.title} fullscreen`}
+                    className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/70 bg-background text-left transition-colors hover:border-foreground/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                  >
+                    <Image
+                      src={currentSlide.src}
+                      alt={currentSlide.alt}
+                      fill
+                      sizes="(max-width: 1024px) 90vw, 480px"
+                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+                    />
+                    <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                      <Maximize2 className="size-3" />
+                      Expand
+                    </span>
+                  </button>
 
-                    <button
-                      type="button"
-                      onClick={() => setLightboxOpen(true)}
-                      aria-label={`Inspect ${currentSlide.title} fullscreen`}
-                      className="group relative block aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-background text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-                    >
-                      <Image
-                        src={currentSlide.src}
-                        alt={currentSlide.alt}
-                        fill
-                        sizes="(max-width: 1024px) 92vw, 540px"
-                        className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
-                      />
-                      <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-black/75 px-2 py-1 font-mono text-[10px] text-white opacity-90 transition-opacity group-hover:opacity-100">
-                        <Maximize2 className="size-3 text-amber-400" />
-                        Click to inspect
-                      </span>
-                    </button>
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                    <span className="font-medium text-foreground">
+                      {currentSlide.title}
+                    </span>{" "}
+                    &mdash; {currentSlide.caption}
+                  </p>
 
-                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                      {currentSlide.caption}
-                    </p>
-                  </div>
-
-                  {/* Multi-View Screen Selector */}
                   {slides.length > 1 && (
-                    <div className="mt-4 border-t border-border/70 pt-3.5">
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Screens ({String(slides.length).padStart(2, "0")}) &middot;
-                        Select view
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {slides.map((slide, idx) => {
-                          const isCurrent = idx === safeSlideIndex;
-                          return (
-                            <button
-                              key={slide.src}
-                              type="button"
-                              id={`erp-slide-${activeModule.id}-${idx + 1}`}
-                              onClick={() => setActiveSlideIndex(idx)}
-                              className={`rounded border px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
-                                isCurrent
-                                  ? "border-primary bg-primary/15 font-semibold text-primary"
-                                  : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
-                              }`}
-                            >
-                              {String(idx + 1).padStart(2, "0")} &middot;{" "}
-                              {slide.title}
-                            </button>
-                          );
-                        })}
-                      </div>
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
+                      {slides.map((slide, idx) => {
+                        const isCurrent = idx === safeSlideIndex;
+                        return (
+                          <button
+                            key={slide.src}
+                            type="button"
+                            id={`erp-slide-${activeModule.id}-${idx + 1}`}
+                            onClick={() => setActiveSlideIndex(idx)}
+                            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                              isCurrent
+                                ? "bg-foreground text-background"
+                                : "bg-secondary text-muted-foreground hover:text-foreground"
+                            }`}
+                          >
+                            {slide.title}
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -305,152 +237,79 @@ export function ErpCaseStudy() {
           </div>
         </div>
 
-        {/* Unified System Architecture Diagram */}
-        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card/95 p-5 shadow-sm sm:p-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
-                ARCHITECTURE // SHARED ASSET IDENTITY
-              </p>
-              <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-                One Master Machine Registry Powering All Three ERP Modules
-              </h3>
-            </div>
-            <p className="font-mono text-[11px] text-muted-foreground">
-              Select any module node to inspect details above
+        {/* Clean System Architecture Flow */}
+        <div className="mt-8 rounded-2xl border border-border/70 bg-card p-6 sm:p-8">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="text-base font-semibold tracking-tight text-foreground">
+              Shared Architecture &mdash; One Master Machine Identity
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              Click a module to inspect above
             </p>
           </div>
 
-          {/* Desktop Scalable SVG Diagram */}
+          {/* Desktop Minimal SVG Diagram */}
           <div className="mt-6 hidden md:block">
             <svg
-              viewBox="0 0 960 364"
+              viewBox="0 0 920 260"
               className="h-auto w-full select-none"
               role="img"
-              aria-label="System architecture diagram showing Master Machine Registry feeding WorkshopOne, Fuel System V2, and Hydraulic Hose Billing"
+              aria-label="Unified ERP architecture showing Master Machine Registry connected to WorkshopOne, Fuel System V2, and Hydraulic Hose Billing"
             >
-              <defs>
-                <marker
-                  id="arrow-muted"
-                  viewBox="0 0 10 10"
-                  refX="8"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path
-                    d="M 1 2 L 9 5 L 1 8 z"
-                    fill="var(--muted-foreground)"
-                    fillOpacity="0.65"
-                  />
-                </marker>
-                <marker
-                  id="arrow-active"
-                  viewBox="0 0 10 10"
-                  refX="8"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 1 2 L 9 5 L 1 8 z" fill="var(--primary)" />
-                </marker>
-              </defs>
+              {/* Hub Node */}
+              <rect
+                x="260"
+                y="8"
+                width="400"
+                height="66"
+                rx="14"
+                fill="var(--background)"
+                stroke="var(--primary)"
+                strokeWidth="1.5"
+              />
+              <text
+                x="460"
+                y="35"
+                textAnchor="middle"
+                fill="var(--foreground)"
+                fontSize="15"
+                fontFamily="var(--font-sans)"
+                fontWeight="600"
+              >
+                {erpCaseStudy.masterIdentityLabel}
+              </text>
+              <text
+                x="460"
+                y="56"
+                textAnchor="middle"
+                fill="var(--muted-foreground)"
+                fontSize="12"
+                fontFamily="var(--font-mono)"
+              >
+                machine_id &middot; 500+ fleet assets &middot; 1,245 records
+              </text>
 
-              {/* Tier 1: Master Machine Registry Hub */}
-              <g>
-                <rect
-                  x="245"
-                  y="12"
-                  width="470"
-                  height="88"
-                  rx="10"
-                  fill="var(--background)"
-                  stroke="var(--primary)"
-                  strokeWidth="1.75"
-                />
-                <rect
-                  x="245"
-                  y="12"
-                  width="470"
-                  height="4"
-                  rx="2"
-                  fill="var(--primary)"
-                />
-                <text
-                  x="480"
-                  y="37"
-                  textAnchor="middle"
-                  fill="var(--primary)"
-                  fontSize="11"
-                  fontFamily="var(--font-mono)"
-                  fontWeight="600"
-                  letterSpacing="1.6"
-                >
-                  {erpCaseStudy.masterIdentityCode}
-                </text>
-                <text
-                  x="480"
-                  y="62"
-                  textAnchor="middle"
-                  fill="var(--foreground)"
-                  fontSize="17"
-                  fontFamily="var(--font-sans)"
-                  fontWeight="600"
-                >
-                  {erpCaseStudy.masterIdentityLabel}
-                </text>
-                <text
-                  x="480"
-                  y="83"
-                  textAnchor="middle"
-                  fill="var(--muted-foreground)"
-                  fontSize="12"
-                  fontFamily="var(--font-sans)"
-                >
-                  Single source of truth across 500+ fleet assets &amp; 1,245 machine records
-                </text>
-              </g>
-
-              {/* Routing Bus from Master Registry to 3 Modules */}
+              {/* Smooth Connectors & Module Nodes */}
               {erpCaseStudy.architectureNodes.map((node, index) => {
-                const centerX = index === 0 ? 155 : index === 1 ? 480 : 805;
+                const boxX = index === 0 ? 12 : index === 1 ? 320 : 628;
+                const centerX = boxX + 140;
                 const isActive = activeModule.id === node.moduleId;
+                const curve =
+                  index === 1
+                    ? "M 460 74 L 460 132"
+                    : `M 460 74 C 460 108, ${centerX} 98, ${centerX} 132`;
 
                 return (
-                  <g key={`route-${node.id}`}>
+                  <g key={node.id}>
                     <path
-                      d={
-                        index === 1
-                          ? "M 480 100 L 480 162"
-                          : `M 480 100 L 480 132 L ${centerX} 132 L ${centerX} 162`
-                      }
+                      d={curve}
                       fill="none"
                       stroke={
                         isActive ? "var(--primary)" : "var(--muted-foreground)"
                       }
-                      strokeOpacity={isActive ? 1 : 0.4}
-                      strokeWidth={isActive ? 2.25 : 1.5}
-                      markerEnd={
-                        isActive ? "url(#arrow-active)" : "url(#arrow-muted)"
-                      }
+                      strokeOpacity={isActive ? 0.95 : 0.35}
+                      strokeWidth={isActive ? 2 : 1.25}
                     />
-                  </g>
-                );
-              })}
-
-              {/* Junction Dot on Shared Bus */}
-              <circle cx="480" cy="132" r="4" fill="var(--primary)" />
-
-              {/* Tier 2: 3 Interactive ERP Module Nodes */}
-              {erpCaseStudy.architectureNodes.map((node, index) => {
-                const boxX = index === 0 ? 15 : index === 1 ? 340 : 665;
-                const centerX = boxX + 140;
-                const isActive = activeModule.id === node.moduleId;
-
-                return (
-                  <g key={node.id}>
                     <g
                       role="button"
                       tabIndex={0}
@@ -467,56 +326,17 @@ export function ErpCaseStudy() {
                     >
                       <rect
                         x={boxX}
-                        y="168"
+                        y="134"
                         width="280"
-                        height="90"
-                        rx="9"
+                        height="114"
+                        rx="14"
                         fill="var(--background)"
                         stroke={isActive ? "var(--primary)" : "var(--border)"}
-                        strokeWidth={isActive ? 2 : 1.25}
+                        strokeWidth={isActive ? 1.75 : 1}
                       />
-                      {isActive && (
-                        <rect
-                          x={boxX}
-                          y="168"
-                          width="280"
-                          height="3.5"
-                          rx="2"
-                          fill="var(--primary)"
-                        />
-                      )}
                       <text
-                        x={boxX + 16}
-                        y="193"
-                        fill={
-                          isActive
-                            ? "var(--primary)"
-                            : "var(--muted-foreground)"
-                        }
-                        fontSize="11"
-                        fontFamily="var(--font-mono)"
-                        fontWeight="600"
-                        letterSpacing="1.2"
-                      >
-                        {node.code}
-                      </text>
-                      <text
-                        x={boxX + 264}
-                        y="193"
-                        textAnchor="end"
-                        fill={
-                          isActive
-                            ? "var(--primary)"
-                            : "var(--muted-foreground)"
-                        }
-                        fontSize="10"
-                        fontFamily="var(--font-mono)"
-                      >
-                        {isActive ? "ACTIVE" : "INSPECT"}
-                      </text>
-                      <text
-                        x={boxX + 16}
-                        y="220"
+                        x={boxX + 20}
+                        y="164"
                         fill="var(--foreground)"
                         fontSize="15"
                         fontFamily="var(--font-sans)"
@@ -525,89 +345,55 @@ export function ErpCaseStudy() {
                         {node.title}
                       </text>
                       <text
-                        x={boxX + 16}
-                        y="241"
+                        x={boxX + 20}
+                        y="186"
                         fill="var(--muted-foreground)"
-                        fontSize="11.5"
+                        fontSize="12"
                         fontFamily="var(--font-mono)"
                       >
                         {node.subtitle}
                       </text>
+                      <text
+                        x={boxX + 20}
+                        y="214"
+                        fill={
+                          isActive
+                            ? "var(--primary)"
+                            : "var(--muted-foreground)"
+                        }
+                        fontSize="12"
+                        fontFamily="var(--font-sans)"
+                      >
+                        {node.outputs[0]}
+                      </text>
+                      <text
+                        x={boxX + 20}
+                        y="233"
+                        fill="var(--muted-foreground)"
+                        fontSize="12"
+                        fontFamily="var(--font-sans)"
+                      >
+                        {node.outputs[1]}
+                      </text>
                     </g>
-
-                    {/* Connector to Tier 3 Output */}
-                    <path
-                      d={`M ${centerX} 258 L ${centerX} 292`}
-                      fill="none"
-                      stroke={
-                        isActive ? "var(--primary)" : "var(--muted-foreground)"
-                      }
-                      strokeOpacity={isActive ? 0.95 : 0.4}
-                      strokeWidth={isActive ? 2 : 1.25}
-                      markerEnd={
-                        isActive ? "url(#arrow-active)" : "url(#arrow-muted)"
-                      }
-                    />
-
-                    {/* Tier 3: Automated Control Output Block */}
-                    <rect
-                      x={boxX}
-                      y="298"
-                      width="280"
-                      height="54"
-                      rx="8"
-                      fill="var(--secondary)"
-                      stroke={isActive ? "var(--primary)" : "var(--border)"}
-                      strokeOpacity={isActive ? 0.65 : 1}
-                      strokeWidth="1"
-                    />
-                    <text
-                      x={centerX}
-                      y="321"
-                      textAnchor="middle"
-                      fill="var(--foreground)"
-                      fontSize="12"
-                      fontFamily="var(--font-mono)"
-                      fontWeight="500"
-                    >
-                      {node.outputs[0]}
-                    </text>
-                    <text
-                      x={centerX}
-                      y="340"
-                      textAnchor="middle"
-                      fill="var(--muted-foreground)"
-                      fontSize="11.5"
-                      fontFamily="var(--font-mono)"
-                    >
-                      {node.outputs[1]}
-                    </text>
                   </g>
                 );
               })}
             </svg>
           </div>
 
-          {/* Mobile Responsive Vertical Flow Diagram */}
-          <div className="mt-6 space-y-3 md:hidden">
-            <div className="rounded-lg border border-primary/70 bg-background p-4">
-              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
-                <Database className="size-3.5" />
-                <span>{erpCaseStudy.masterIdentityCode}</span>
-              </div>
-              <p className="mt-1.5 text-sm font-semibold text-foreground">
+          {/* Mobile Vertical Architecture Flow */}
+          <div className="mt-5 space-y-2.5 md:hidden">
+            <div className="rounded-xl border border-primary/50 bg-background p-4">
+              <p className="text-sm font-semibold text-foreground">
                 {erpCaseStudy.masterIdentityLabel}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                {erpCaseStudy.masterIdentityDescription}
+              <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+                machine_id &middot; Single source of truth
               </p>
             </div>
 
-            <div className="flex justify-center" aria-hidden="true">
-              <div className="h-5 w-px bg-primary/70" />
-            </div>
-
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {erpCaseStudy.architectureNodes.map((node) => {
                 const isActive = activeModule.id === node.moduleId;
                 return (
@@ -616,42 +402,18 @@ export function ErpCaseStudy() {
                     type="button"
                     id={`arch-mobile-node-${node.moduleId}`}
                     onClick={() => selectModule(node.moduleId)}
-                    className={`w-full rounded-lg border p-4 text-left transition-colors cursor-pointer ${
+                    className={`w-full rounded-xl border p-4 text-left transition-colors cursor-pointer ${
                       isActive
                         ? "border-primary bg-background"
-                        : "border-border bg-background/60 hover:border-border/90"
+                        : "border-border/70 bg-background/60"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                      <span
-                        className={
-                          isActive
-                            ? "font-semibold text-primary"
-                            : "text-muted-foreground"
-                        }
-                      >
-                        {node.code}
-                      </span>
-                      <span className="text-[10px] text-muted-foreground">
-                        {isActive ? "ACTIVE" : "TAP TO INSPECT"}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-sm font-semibold text-foreground">
+                    <p className="text-sm font-semibold text-foreground">
                       {node.title}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-                      {node.subtitle}
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {node.subtitle} &middot; {node.outputs[0]}
                     </p>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {node.outputs.map((output) => (
-                        <span
-                          key={output}
-                          className="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] text-foreground/90"
-                        >
-                          {output}
-                        </span>
-                      ))}
-                    </div>
                   </button>
                 );
               })}
@@ -660,14 +422,13 @@ export function ErpCaseStudy() {
         </div>
       </div>
 
-      {/* Fullscreen Screenshot Lightbox */}
       {lightboxOpen && (
         <ImageLightbox
           slides={slides}
           activeIndex={safeSlideIndex}
           onClose={() => setLightboxOpen(false)}
           onNavigate={setActiveSlideIndex}
-          contextLabel={`${activeModule.code} // ${activeModule.systemName}`}
+          contextLabel={activeModule.systemName}
         />
       )}
     </section>
