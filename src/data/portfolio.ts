@@ -851,6 +851,6 @@ export const portfolioData: PortfolioData = {
     linkedin: "https://linkedin.com/in/yohan-udara",
     github: "https://github.com/yohan114",
     cvPath: "/cv/Yohan_Madusanka_CV.pdf",
-    location: "Matale, Sri Lanka",
+    location: "Sri Lanka & Worldwide",
   },
 };

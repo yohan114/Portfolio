@@ -106,7 +106,8 @@ export function ContactFooter() {
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
               Open to mechanical engineering, fleet reliability, Lean Six Sigma,
-              and in-house ERP software roles. Based in {contact.location}.
+              and in-house ERP software roles across Sri Lanka and
+              internationally.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
