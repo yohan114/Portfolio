@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 export type SectionId =
   | "top"
+  | "methods"
   | "erp-case-study"
   | "projects"
   | "experience"
@@ -11,8 +12,9 @@ export type SectionId =
   | "contact";
 
 const TRACKED_SECTIONS: SectionId[] = [
-  "erp-case-study",
+  "methods",
   "projects",
+  "erp-case-study",
   "experience",
   "skills",
   "contact",

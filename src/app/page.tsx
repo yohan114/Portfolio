@@ -1,4 +1,5 @@
 import { ContactFooter } from "@/components/ContactFooter";
+import { EngineeringMethods } from "@/components/EngineeringMethods";
 import { ErpCaseStudy } from "@/components/ErpCaseStudy";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { Hero } from "@/components/Hero";
@@ -12,8 +13,9 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <ErpCaseStudy />
+        <EngineeringMethods />
         <ProjectsGrid />
+        <ErpCaseStudy />
         <ExperienceTimeline />
         <SkillsMatrix />
       </main>

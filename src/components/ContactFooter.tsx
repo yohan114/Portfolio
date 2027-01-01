@@ -164,7 +164,7 @@ export function ContactFooter() {
         {/* Quiet Bottom Bar */}
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p>
-            &copy; 2026 {profile.name}. All rights reserved.
+            &copy; 2027 {profile.name}. All rights reserved.
           </p>
 
           <a

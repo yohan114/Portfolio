@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   keywords: [
     "Yohan Madusanka",
     "Mechanical Engineering Technologist",
-    "In-House ERP Developer",
+    "Maintenance and Reliability",
     "Heavy Machinery Fleet Maintenance",
     "Lean Six Sigma",
     "SolidWorks",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
         url: "/images/og-preview.png",
         width: 1200,
         height: 630,
-        alt: "Yohan Madusanka — Mechanical Engineering Technologist & In-House ERP Developer",
+        alt: "Yohan Madusanka, Mechanical Engineering Technologist",
       },
     ],
   },

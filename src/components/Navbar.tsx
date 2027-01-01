@@ -21,6 +21,12 @@ const SECTION_ACCENTS: Record<
     activePill: "",
     dotBg: "bg-accent-erp",
   },
+  methods: {
+    colorVar: "var(--accent-experience)",
+    activePill:
+      "bg-accent-experience/15 text-accent-experience ring-1 ring-accent-experience/35 font-medium",
+    dotBg: "bg-accent-experience",
+  },
   "erp-case-study": {
     colorVar: "var(--accent-erp)",
     activePill:

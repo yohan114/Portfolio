@@ -113,6 +113,13 @@ export interface ContactLinks {
   location: string;
 }
 
+export interface EngineeringMethod {
+  id: string;
+  area: string;
+  title: string;
+  summary: string;
+}
+
 export interface PortfolioData {
   profile: {
     name: string;
@@ -129,6 +136,11 @@ export interface PortfolioData {
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
     kpis: KpiStat[];
+  };
+  engineeringMethods: {
+    title: string;
+    subtitle: string;
+    items: EngineeringMethod[];
   };
   erpCaseStudy: {
     sectionCode: string;
@@ -173,28 +185,29 @@ export const portfolioData: PortfolioData = {
   profile: {
     name: "Yohan Madusanka",
     shortName: "YM",
-    headline: "Mechanical Engineering Technologist & In-House ERP Developer",
+    headline: "Mechanical Engineering Technologist",
     subheadline:
-      "Bridging heavy-machinery fleet maintenance, Lean Six Sigma process control, and full-stack ERP software.",
+      "I maintain heavy-machinery fleets using reliability, maintenance planning and Lean methods, and I build the software that puts those methods to work every day.",
     currentRoleSummary:
       "Assistant Mechanical Engineer — Edward and Christie Group",
     educationSummary: "BIT (UCSC) · NDT Mechanical Engineering (ITUM)",
     siteTitle:
-      "Yohan Madusanka | Mechanical Engineering Technologist & In-House ERP Developer",
+      "Yohan Madusanka | Mechanical Engineering Technologist",
     siteDescription:
-      "Portfolio of Yohan Madusanka — Mechanical Engineering Technologist and In-House ERP Developer specializing in heavy-machinery fleet maintenance, Lean Six Sigma process control, SolidWorks CAD/FEA, and production ERP software.",
+      "Portfolio of Yohan Madusanka, Mechanical Engineering Technologist: heavy-machinery maintenance, reliability analysis, Lean methods, SolidWorks CAD and FEA, and in-house maintenance software.",
   },
   navigation: [
-    { label: "ERP Platform", href: "#erp-case-study" },
+    { label: "Methods", href: "#methods" },
     { label: "Projects", href: "#projects" },
+    { label: "ERP System", href: "#erp-case-study" },
     { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
     primaryCta: {
-      label: "Explore ERP Case Study",
-      href: "#erp-case-study",
+      label: "See Engineering Methods",
+      href: "#methods",
     },
     secondaryCta: {
       label: "Download CV (PDF)",
@@ -205,37 +218,107 @@ export const portfolioData: PortfolioData = {
         id: "fleet-assets",
         code: "KPI-01",
         value: "500+",
-        label: "Fleet Assets Managed",
-        detail: "Heavy machinery & plant equipment tracked end-to-end",
+        label: "Vehicles & Machines",
+        detail: "Planned and breakdown maintenance across the fleet",
+      },
+      {
+        id: "drawings",
+        code: "KPI-02",
+        value: "20+",
+        label: "Engineering Drawings",
+        detail: "SolidWorks and AutoCAD drawings to ISO standards at Michelin",
+      },
+      {
+        id: "safety",
+        code: "KPI-03",
+        value: "0",
+        label: "Safety Incidents",
+        detail: "Four contractor teams coordinated over six months",
       },
       {
         id: "job-cards",
-        code: "KPI-02",
-        value: "~3,100",
-        label: "Digital Job Cards",
-        detail: "Paperless workshop execution with server-enforced price locking",
-      },
-      {
-        id: "fuel-issues",
-        code: "KPI-03",
-        value: "13,691",
-        label: "Fuel Issues Tracked",
-        detail: "Monitored with automated fuel-loss anomaly detection",
-      },
-      {
-        id: "billing-errors",
         code: "KPI-04",
-        value: "~Rs. 9.6M",
-        label: "Billing Errors Prevented",
-        detail: "38 unbacked invoices blocked via fuel-integrity & rate controls",
+        value: "~3,100",
+        label: "Job Cards Digitised",
+        detail: "Maintenance history and cost recorded for each machine",
+      },
+    ],
+  },
+  engineeringMethods: {
+    title: "Engineering Methods I Put Into Practice",
+    subtitle:
+      "These methods run inside the maintenance system I built at Edward and Christie Group. Each one turns workshop records into an engineering decision.",
+    items: [
+      {
+        id: "preventive-maintenance",
+        area: "Maintenance",
+        title: "Preventive maintenance planning",
+        summary:
+          "Services are planned by running hours or kilometres, on 250, 500, 1,000, 2,000 and 4,000 hour steps. Due dates are projected from how hard each machine is working.",
+      },
+      {
+        id: "reliability",
+        area: "Reliability",
+        title: "MTBF, downtime and utilisation",
+        summary:
+          "For each machine, the system works out the average running time between repairs, the days lost to breakdowns and how much the machine is used.",
+      },
+      {
+        id: "opportunistic",
+        area: "Maintenance",
+        title: "Service during breakdown",
+        summary:
+          "When a machine is already stopped for repair, the plan flags any service due soon, so both jobs can be done in one stop.",
+      },
+      {
+        id: "fuel-analysis",
+        area: "Energy",
+        title: "Fuel consumption analysis",
+        summary:
+          "Actual L/hr or km/L is compared with the expected range for each machine. Sudden spikes, meter rollbacks and fuel issued on breakdown days are flagged.",
+      },
+      {
+        id: "tank-reconciliation",
+        area: "Energy",
+        title: "Tank dip reconciliation",
+        summary:
+          "Physical dipstick readings are compared with the calculated tank balance, and differences above a set limit are raised for checking.",
+      },
+      {
+        id: "mistake-proofing",
+        area: "Lean",
+        title: "Mistake-proofing (Poka-Yoke)",
+        summary:
+          "A job card cannot be closed until every part, litre of oil and labour hour has a price, so incomplete costs never reach the reports.",
+      },
+      {
+        id: "pareto",
+        area: "Lean",
+        title: "Pareto and ABC analysis",
+        summary:
+          "Filters, consumables and machines are ranked by yearly spend with a cumulative percentage, which shows the few items that drive most of the cost.",
+      },
+      {
+        id: "life-cycle-cost",
+        area: "Costing",
+        title: "Cost of ownership per machine",
+        summary:
+          "Labour, parts, oil, outside repairs and fuel are added up for each machine and divided by its running hours or kilometres.",
+      },
+      {
+        id: "inventory-control",
+        area: "Inventory",
+        title: "Inventory control",
+        summary:
+          "Stock is valued at weighted average cost. Orders, receipts and bills are matched, and days of cover show when lubricants need reordering.",
       },
     ],
   },
   erpCaseStudy: {
     sectionCode: "SYS-01 // FLAGSHIP ARCHITECTURE",
-    title: "Unified In-House Heavy-Machinery ERP Platform",
+    title: "The Maintenance System Behind the Methods",
     subtitle:
-      "Three live modules sharing one master machine ID — unifying maintenance, fuel billing, and hydraulic repairs.",
+      "Job cards, stores, fuel and billing used to sit in separate paper books and spreadsheets. I designed, built and deployed one system with three modules that share a single machine ID.",
     masterIdentityLabel: "Master Machine Registry",
     masterIdentityCode: "PRIMARY KEY: machine_id",
     masterIdentityDescription:
@@ -248,8 +331,8 @@ export const portfolioData: PortfolioData = {
         title: "Workshop & Stores Management",
         systemName: "WorkshopOne",
         summary:
-          "Replaced 5 manual books with an 18-module Node.js & PostgreSQL ERP featuring 355 RBAC permissions and locked job-card costing.",
-        impactBadge: "18 Modules · 355 RBAC Perms",
+          "Replaced paper books with one record of every job, part, service and cost for each machine.",
+        impactBadge: "Service planning · Job costing",
         metrics: [
           { label: "Machine Records", value: "1,245" },
           { label: "MRNs Processed", value: "4,364" },
@@ -257,9 +340,9 @@ export const portfolioData: PortfolioData = {
           { label: "Monthly Cost Pack", value: "14-Sheet Auto" },
         ],
         highlights: [
-          "Unified job cards, stores (MRN/GRN/MTN), lubricants, tyres, and batteries.",
-          "Server-enforced price locking before closure plus Asset 360° lifetime cost views.",
-          "Automated 14-sheet monthly cost pack export with TOTP 2FA security.",
+          "Service plans and filter kits worked out from each machine's meter readings and service history.",
+          "Job cards that close only when all parts and labour are priced, with the final cost then frozen.",
+          "Annual reports with MTBF, downtime, ABC analysis and cost per running hour.",
         ],
         stack: [
           "Node.js & Express",
@@ -269,13 +352,6 @@ export const portfolioData: PortfolioData = {
           "RBAC + TOTP 2FA",
         ],
         gallery: [
-          {
-            src: "/images/erp-master-cockpit.webp",
-            alt: "WorkshopOne Master Fleet and Workshop Cockpit showing active assets, storage tanks, and quick actions",
-            title: "Master Fleet Cockpit",
-            caption:
-              "Live overview of 1,422/1,480 active assets, open jobs, tank levels, and hire revenue.",
-          },
           {
             src: "/images/erp-job-cards.webp",
             alt: "WorkshopOne Job Cards Lifecycle Monitor showing approval counts and closure blockers",
@@ -290,20 +366,6 @@ export const portfolioData: PortfolioData = {
             caption:
               "Monitors MRN requests, unpriced GRNs, ready-to-issue parts, and site transfers.",
           },
-          {
-            src: "/images/erp-asset-360.webp",
-            alt: "WorkshopOne Asset 360 Machine Profile for CASE Excavator HEX-43 showing 3-system lifetime cost",
-            title: "Asset 360° Profile",
-            caption:
-              "Lifetime labour, parts, oil, and diesel costs per machine (shown: Excavator HEX-43).",
-          },
-          {
-            src: "/images/erp-rbac-matrix.webp",
-            alt: "WorkshopOne Access Control RBAC matrix managing 355 granular capabilities and 2FA settings",
-            title: "Enterprise RBAC Matrix",
-            caption:
-              "355 granular permissions across 6 domains with approval limits and 2FA policies.",
-          },
         ],
       },
       {
@@ -313,8 +375,8 @@ export const portfolioData: PortfolioData = {
         title: "Fuel, Hire & Client Billing",
         systemName: "Fuel System V2",
         summary:
-          "Tracks 44 site tanks, 770 machines, and Rs. 7.23M+ monthly diesel with automated SSCL/VAT billing and fleet P&L.",
-        impactBadge: "38 Unbacked Bills Blocked",
+          "Measures fuel use for each machine and tank, and checks it against meter readings before a client is billed.",
+        impactBadge: "L/hr · km/L · Tank dips",
         metrics: [
           { label: "Machines Covered", value: "770" },
           { label: "Fuel Issues Logged", value: "13,691" },
@@ -322,38 +384,16 @@ export const portfolioData: PortfolioData = {
           { label: "Active Rate Cards", value: "564" },
         ],
         highlights: [
-          "Live tank & mobile bowser gauges with automatic dipstick variance alerts.",
-          "704 immutable SSCL (2.5%) & VAT (18%) invoices tied to 564 rate cards.",
-          "Fuel-integrity checks blocked 38 unbacked invoices (~Rs. 9.6M) across 57 sites.",
+          "Dipstick readings compared with calculated balances for site tanks and mobile bowsers.",
+          "Fuel use per hour or kilometre compared with the expected range for that machine.",
+          "Checks that flag meter rollbacks, sudden spikes and fuel issued on breakdown days.",
         ],
         stack: [
-          "Fuel System V2",
-          "SSCL & VAT Engine",
-          "Dipstick Variance Checks",
-          "57-Site Fleet P&L",
+          "Next.js & TypeScript",
+          "Prisma",
+          "SSCL & VAT billing",
         ],
         gallery: [
-          {
-            src: "/images/erp-fuel-tanks.webp",
-            alt: "Storage Tanks and Mobile Bowsers dashboard tracking 44 site tanks and dip variances",
-            title: "Bulk Tanks & Bowsers",
-            caption:
-              "Live diesel gauges, low-stock warnings, and dipstick variance alerts across 44 tanks.",
-          },
-          {
-            src: "/images/erp-vehicle-pnl.webp",
-            alt: "Vehicle Costing and Profitability P&L dashboard across 57 project sites",
-            title: "Vehicle Costing P&L",
-            caption:
-              "Net profit per machine combining hire revenue, repairs, service, and diesel burn.",
-          },
-          {
-            src: "/images/erp-monthly-history.webp",
-            alt: "Multi-Month Workshop Cost History table covering 14 months of labour, purchases, oil, and service",
-            title: "14-Month Cost History",
-            caption:
-              "Rolling 14-month cost breakdown across labour, parts, lubricants, and servicing.",
-          },
         ],
       },
       {
@@ -363,18 +403,18 @@ export const portfolioData: PortfolioData = {
         title: "Hydraulic Hose Repair Billing",
         systemName: "Hydraulic Hose Module",
         summary:
-          "Smart crimping-bench billing for 143 hose & fitting SKUs with atomic stock deduction and 60.6% margin visibility.",
-        impactBadge: "60.6% Avg Margin Visibility",
+          "Records hose repairs, the fittings used and the cost of each job against the machine it was made for.",
+        impactBadge: "Stock · Costing · Invoicing",
         metrics: [
-          { label: "Stock Items Tracked", value: "143" },
-          { label: "Average Margin", value: "60.6%" },
+          { label: "Stock Valuation", value: "Weighted Avg" },
+          { label: "Purchase Check", value: "3-Way Match" },
           { label: "Billing Workflow", value: "Single-Action" },
           { label: "Accounting", value: "Double-Entry GL" },
         ],
         highlights: [
           "Single-action invoicing paired with automatic stock deduction and reorder alerts.",
-          "Double-entry general ledger postings with live 60.6% average margin tracking.",
-          "Every hose job links directly to the master machine ID for fleet P&L.",
+          "Freight and duty shared across received items, so stock carries its true cost.",
+          "Every hose job links directly to the master machine ID for machine cost history.",
         ],
         stack: [
           "Single-Action Invoicing",
@@ -407,7 +447,7 @@ export const portfolioData: PortfolioData = {
         code: "MOD-01",
         title: "WorkshopOne",
         subtitle: "1,245 Machines · 4,364 MRNs",
-        outputs: ["Job-Card Price Locking", "14-Sheet Monthly Cost Pack"],
+        outputs: ["Service Planning & MTBF", "Job-Card Price Locking"],
       },
       {
         id: "arch-fuel",
@@ -415,15 +455,15 @@ export const portfolioData: PortfolioData = {
         code: "MOD-02",
         title: "Fuel System V2",
         subtitle: "770 Machines · 13,691 Issues",
-        outputs: ["38 Unbacked Bills Blocked", "Immutable SSCL & VAT Bills"],
+        outputs: ["Fuel Consumption Analysis", "Tank Dip Reconciliation"],
       },
       {
         id: "arch-hose",
         moduleId: "hydraulic-hose",
         code: "MOD-03",
         title: "Hydraulic Hose Billing",
-        subtitle: "143 Stock Items · Single-Action",
-        outputs: ["Atomic Stock Deduction", "60.6% Margin Visibility"],
+        subtitle: "Stock · Costing · Invoicing",
+        outputs: ["Weighted Average Cost", "Three-Way Matching"],
       },
     ],
   },
@@ -432,7 +472,7 @@ export const portfolioData: PortfolioData = {
     title: "Engineering & Software Projects",
     subtitle:
       "Verified industrial CAD assemblies, SolidWorks FEA stress simulations, Edge AI predictive maintenance prototypes, and full-stack enterprise database systems.",
-    filters: ["All", "Software & ERP", "Mechanical & CAD"],
+    filters: ["All", "Mechanical & CAD", "Software & ERP"],
     items: [
       {
         id: "iso-fire-safety-layouts",
@@ -483,7 +523,7 @@ export const portfolioData: PortfolioData = {
             alt: "SolidWorks Static FEA von Mises stress contour plot of AC mounting bracket showing 125.6 MPa max stress",
             title: "AC Bracket FEA — von Mises Stress",
             caption:
-              "Static nodal von Mises stress distribution (max 1.256e+08 N/m² vs 2.068e+08 N/m² yield strength) confirming safe structural margin.",
+              "Static nodal von Mises stress distribution (max 1.256e+08 N/m² vs 2.068e+08 N/m² yield strength) a safety factor of about 1.65 on yield.",
           },
         ],
       },
@@ -495,7 +535,7 @@ export const portfolioData: PortfolioData = {
         category: "Mechanical & CAD",
         impactMetric: "INT8 Edge NN · Digital Twin",
         summary:
-          "Engineered an ESP32 industrial condition-monitoring node combining MPU6050 vibration sensing, Edge Impulse INT8 neural classification, MATLAB Simscape physics-twin residuals, and live Health Index / Remaining Useful Life (RUL) forecasting.",
+          "Condition-monitoring design that classifies belt vibration on an ESP32 and uses a MATLAB Simscape digital twin to estimate belt health and remaining life. The health model was tested on 16 simulated belt lives.",
         tags: [
           "ESP32",
           "Edge Impulse INT8",
@@ -515,7 +555,7 @@ export const portfolioData: PortfolioData = {
             alt: "Health index degradation curves across 16 synthetic V-belt lives showing Warning at 70 and Fault at 40",
             title: "Health Index & RUL Curves",
             caption:
-              "Leave-one-out Health Index trajectories across 16 belt lives distinguishing gradual wear/stretch, pulley misalignment, and sudden cracks.",
+              "Leave-one-out Health Index trajectories across 16 simulated belt lives distinguishing gradual wear/stretch, pulley misalignment, and sudden cracks.",
           },
           {
             src: "/images/iot-vbelt-architecture.webp",
@@ -525,6 +565,49 @@ export const portfolioData: PortfolioData = {
               "End-to-end 7-layer industrial IoT stack from MPU6050/IR/NTC sensors and ESP32 edge inference to MQTT/TLS cloud telemetry and work-order alerts.",
           },
         ],
+      },
+      {
+        id: "coconut-shell-machine",
+        code: "PRJ-007",
+        title: "Coconut Shell Cleaning Machine",
+        organization: "University of Moratuwa",
+        category: "Mechanical & CAD",
+        impactMetric: "40% Efficiency Gain",
+        summary:
+          "Led the mechanical design team in SolidWorks to develop a sustainable coconut shell cleaning machine and working prototype that replaced manual labour and improved processing efficiency by 40%.",
+        tags: [
+          "SolidWorks",
+          "Mechanical Design",
+          "Working Prototype",
+          "40% Efficiency Gain",
+        ],
+      },
+      {
+        id: "v-type-engine-fixtures",
+        code: "PRJ-008",
+        title: "V-Type Engine Pressure Testing Fixtures",
+        organization: "Diesel & Motor Engineering PLC (DIMO)",
+        category: "Mechanical & CAD",
+        impactMetric: "Precision Engine Diagnostics",
+        summary:
+          "Engineered custom 3D-modelled pressure testing fixtures for heavy-duty V-type engines to improve fixture accuracy, diagnostic test reliability, and workshop maintenance efficiency.",
+        tags: [
+          "3D Modelling",
+          "Fixture Design",
+          "Engine Diagnostics",
+          "Boring & Honing",
+        ],
+      },
+      {
+        id: "production-monitoring",
+        code: "PRJ-006",
+        title: "Advanced Production Monitoring System",
+        organization: "Access Engineering PLC",
+        category: "Software & ERP",
+        impactMetric: "Real-Time Plant Visibility",
+        summary:
+          "Designed and deployed custom Python and MySQL software to digitise production tracking for the Autosteel division, enabling real-time monitoring of manufacturing stages and significantly reducing manual reporting time.",
+        tags: ["Python", "MySQL", "Data Visualization", "Autosteel Division"],
       },
       {
         id: "ecey-ev-manufacturing-erp",
@@ -601,49 +684,6 @@ export const portfolioData: PortfolioData = {
           },
         ],
       },
-      {
-        id: "production-monitoring",
-        code: "PRJ-006",
-        title: "Advanced Production Monitoring System",
-        organization: "Access Engineering PLC",
-        category: "Software & ERP",
-        impactMetric: "Real-Time Plant Visibility",
-        summary:
-          "Designed and deployed custom Python and MySQL software to digitise production tracking for the Autosteel division, enabling real-time monitoring of manufacturing stages and significantly reducing manual reporting time.",
-        tags: ["Python", "MySQL", "Data Visualization", "Autosteel Division"],
-      },
-      {
-        id: "coconut-shell-machine",
-        code: "PRJ-007",
-        title: "Coconut Shell Cleaning Machine",
-        organization: "University of Moratuwa",
-        category: "Mechanical & CAD",
-        impactMetric: "40% Efficiency Gain",
-        summary:
-          "Led the mechanical design team in SolidWorks to develop a sustainable coconut shell cleaning machine and working prototype that replaced manual labour and improved processing efficiency by 40%.",
-        tags: [
-          "SolidWorks",
-          "Mechanical Design",
-          "Working Prototype",
-          "40% Efficiency Gain",
-        ],
-      },
-      {
-        id: "v-type-engine-fixtures",
-        code: "PRJ-008",
-        title: "V-Type Engine Pressure Testing Fixtures",
-        organization: "Diesel & Motor Engineering PLC (DIMO)",
-        category: "Mechanical & CAD",
-        impactMetric: "Precision Engine Diagnostics",
-        summary:
-          "Engineered custom 3D-modelled pressure testing fixtures for heavy-duty V-type engines to improve fixture accuracy, diagnostic test reliability, and workshop maintenance efficiency.",
-        tags: [
-          "3D Modelling",
-          "Fixture Design",
-          "Engine Diagnostics",
-          "Boring & Honing",
-        ],
-      },
     ],
     archiveNote: {
       heading: "Additional Documented Engineering & Software Archive (18 Systems)",
@@ -687,11 +727,12 @@ export const portfolioData: PortfolioData = {
         current: true,
         focus: "500+ Heavy-Machinery Fleet Maintenance, Costing & Unified In-House ERP",
         highlights: [
-          "Architected, developed, and deployed a unified in-house Workshop & Fleet Management ERP platform solo (Node.js, PostgreSQL 16, Socket.IO)—consolidating WorkshopOne (18 modules, 355 RBAC capabilities), Fuel System V2, and Hydraulic Hose Repair Billing.",
-          "Digitised end-to-end maintenance costing across 500+ fleet assets, ~3,100 job cards, 4,364 Material Receiving Notes (MRNs), and 1,603 service records, automating the 14-sheet monthly cost pack.",
-          "Implemented fuel tracking and SSCL/VAT tax billing across 770 machines and 44 site tanks (Rs. 7.23M+ monthly diesel) with fuel-integrity checks that prevented 38 unbacked invoices (~Rs. 9.6M).",
+          "Oversee planned and breakdown maintenance for 500+ vehicles and heavy machines, working with workshop teams, stores and vendors.",
+          "Built meter-based preventive maintenance planning and reliability tracking (MTBF, downtime, utilisation) for each machine, with Pareto analysis of maintenance spend.",
+          "Applied fuel consumption analysis, tank dip reconciliation and mistake-proofed job closing to find losses and keep cost records complete.",
+          "Designed, built and deployed the in-house workshop and fleet ERP that runs these methods, digitising about 3,100 job cards.",
         ],
-        tags: ["Node.js", "PostgreSQL 16", "ERP Architecture", "Fleet Costing", "Docker"],
+        tags: ["Preventive Maintenance", "MTBF", "Pareto", "Fleet Costing", "Node.js", "PostgreSQL"],
       },
       {
         id: "access-engineering",
@@ -792,8 +833,24 @@ export const portfolioData: PortfolioData = {
     sectionCode: "SKL-04 // TECHNICAL COMPETENCIES",
     title: "Technical Skills Matrix",
     subtitle:
-      "A cross-disciplinary engineering toolkit spanning 3D mechanical CAD & FEA, industrial reliability engineering, full-stack ERP databases, and Linux production deployment.",
+      "Maintenance and mechanical design first, supported by the software skills I use to put engineering methods into practice.",
     groups: [
+      {
+        id: "maintenance-lean",
+        code: "GRP-02",
+        title: "Maintenance & Lean Six Sigma",
+        description:
+          "Predictive diagnostics (vibration, thermal, laser, oil), root-cause control, and fleet costing.",
+        skills: [
+          "Preventive & Predictive Maintenance",
+          "Reliability: MTBF & Downtime",
+          "Vibration, Thermal & Oil Analysis",
+          "Laser Alignment",
+          "DMAIC, Poka-Yoke, FMEA",
+          "Pareto & ABC Analysis",
+          "Fleet Life-Cycle Costing",
+        ],
+      },
       {
         id: "cad-design",
         code: "GRP-01",
@@ -805,20 +862,6 @@ export const portfolioData: PortfolioData = {
           "AutoCAD",
           "Fusion 360",
           "SolidCAM",
-        ],
-      },
-      {
-        id: "maintenance-lean",
-        code: "GRP-02",
-        title: "Maintenance & Lean Six Sigma",
-        description:
-          "Predictive diagnostics (vibration, thermal, laser, oil), root-cause control, and fleet costing.",
-        skills: [
-          "Preventive & Predictive Maintenance",
-          "DMAIC",
-          "Poka-Yoke",
-          "FMEA",
-          "Fleet Costing",
         ],
       },
       {
